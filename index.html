@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>한국어 단어 짝맞추기 / 韩语单词配对</title>
+<meta name="description" content="한국어 단어와 중국어 뜻을 짝지어 맞추는 학습 게임 / 把韩语单词与中文意思配对的学习小游戏" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">짝</div>
+      <div class="brand-text">
+        <h1>한국어 단어 짝맞추기<span class="slash">/</span><span class="zh">韩语单词配对</span></h1>
+        <p class="tagline">단어와 뜻을 짝지어 맞춰 보세요 / 把单词和意思配成一对</p>
+      </div>
+    </div>
+    <div class="toggles">
+      <label class="switch">
+        <input type="checkbox" id="soundToggle" checked />
+        <span>효과음 / 音效</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="speakToggle" checked />
+        <span>발음 / 发音</span>
+      </label>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="게임 설정 / 游戏设置">
+    <div class="field">
+      <label for="themeSelect">주제 / 主题</label>
+      <select id="themeSelect"></select>
+    </div>
+    <div class="field">
+      <label for="levelSelect">난이도 / 难度</label>
+      <select id="levelSelect">
+        <option value="4">쉬움 / 简单 · 4쌍 4对</option>
+        <option value="6" selected>보통 / 普通 · 6쌍 6对</option>
+        <option value="8">어려움 / 困难 · 8쌍 8对</option>
+      </select>
+    </div>
+    <button type="button" id="startBtn" class="primary">
+      <span>시작 / 开始</span>
+    </button>
+  </section>
+
+  <section class="hud" aria-label="게임 정보 / 游戏信息">
+    <div class="stat">
+      <span class="stat-label">점수 / 得分</span>
+      <strong id="scoreView">0</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">이동 / 步数</span>
+      <strong id="movesView">0</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">시간 / 用时</span>
+      <strong id="timeView">00:00</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">최고 / 最高</span>
+      <strong id="bestView">—</strong>
+    </div>
+  </section>
+
+  <div class="progress" aria-hidden="true">
+    <div class="bar" id="progressBar"></div>
+  </div>
+
+  <main class="board-wrap">
+    <div id="board" class="board" aria-label="카드 보드 / 卡片面板"></div>
+
+    <div id="result" class="result" hidden>
+      <div class="result-card">
+        <h2 id="resultTitle">축하합니다! / 恭喜你！</h2>
+        <p id="resultSub" class="result-sub">모든 짝을 맞췄어요 / 全部配对成功</p>
+        <div class="result-stats">
+          <div><span>점수 / 得分</span><strong id="resultScore">0</strong></div>
+          <div><span>이동 / 步数</span><strong id="resultMoves">0</strong></div>
+          <div><span>시간 / 用时</span><strong id="resultTime">00:00</strong></div>
+        </div>
+        <p id="resultRecord" class="result-record" hidden>새 기록! / 新纪录！</p>
+        <div class="result-actions">
+          <button type="button" class="primary" id="againBtn">다시 하기 / 再来一局</button>
+          <button type="button" class="ghost" id="closeResultBtn">보드 보기 / 查看面板</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="detail" id="detail" aria-live="polite">
+    <p class="detail-empty" id="detailEmpty">맞춘 단어가 여기에 표시돼요 / 配对成功的单词会显示在这里</p>
+    <div class="detail-body" id="detailBody" hidden>
+      <div class="detail-head">
+        <span class="detail-ko" id="detailKo">—</span>
+        <span class="detail-zh" id="detailZh">—</span>
+      </div>
+      <p class="detail-ex" id="detailEx">—</p>
+      <button type="button" class="speak-btn" id="speakBtn" aria-label="다시 듣기 / 再听一遍">🔊 다시 듣기 / 再听一遍</button>
+    </div>
+  </aside>
+
+  <footer class="foot">
+    <p>규칙 / 规则：단어 카드와 뜻 카드를 차례로 두 장 뒤집어 짝을 맞추세요. 짝이 맞으면 초록색으로 고정되고 발음이 들려요.</p>
+    <p class="foot-en">玩法 / 사용법：依次翻开两张卡片（一张韩语单词、一张中文意思），配对成功卡片变绿并朗读发音，配对失败会短暂显示后自动盖回。</p>
+  </footer>
+
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

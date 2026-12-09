@@ -1,0 +1,14 @@
+# OS 임시 파일 / 系统临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 로그 / 日志
+*.log
+
+# 의존성 폴더 / 依赖目录（이 프로젝트는 의존성이 없습니다 / 本项目无依赖）
+node_modules/
+
+# 편집기 설정 / 编辑器设置
+.vscode/
+.idea/
