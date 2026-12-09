@@ -7,6 +7,8 @@
 
 ![게임 화면 / 游戏画面](docs/screenshot-board.png)
 
+**바로 플레이 / 在线试玩（GitHub Pages）**：<https://zzx512348.github.io/korean-word-match/>
+
 ## 1. 작품 목적 / 作品目的
 
 - 한국어를 배우는 중국어권 학습자(작성자 본인)가 **단어와 뜻을 빠르게 연결**하며 복습할 수 있도록 만들었습니다.
@@ -47,6 +49,10 @@
 python -m http.server 8000
 # 브라우저에서 http://localhost:8000 접속 / 浏览器访问 http://localhost:8000
 ```
+
+**방법 3 — 온라인 / 方式三：在线试玩**
+
+배포된 주소로 접속하면 설치 없이 바로 플레이할 수 있습니다 / 直接访问部署地址即可游玩：<https://zzx512348.github.io/korean-word-match/>
 
 **사용 순서 / 使用步骤**
 
